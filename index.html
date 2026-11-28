@@ -173,7 +173,7 @@ const poems={};let db=null,owner=false;
 const veil=document.getElementById('veil'),card=document.getElementById('card');
 let cur=0,lastFocus=null;
 function body(d){
-  if(d.readingRaw)return `<div class="reading"><h3 id="ct2">A Reading from Luke, Matthew, Revelation and John</h3><p class="by">(for three readers spaced around the sanctuary)<br>by Christine Parton Burkett</p>${d.readingRaw.map(r=>!r?'<div class="gap"></div>':`<div class="rl${r[0]==='ALL'?' all':''}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}<p class="small">Scripture: Luke 2:1–19, Matthew 24:27 and Revelation 19:12–16 (NLT); John 1:1–14 (NRSV)</p></div>`;
+  if(d.readingRaw)return `<div class="reading"><h3 id="ct2">A Reading from Luke, Matthew, Revelation and John</h3><p class="by">(for three readers spaced around the sanctuary)<br>arranged by CPB</p>${d.readingRaw.map(r=>!r?'<div class="gap"></div>':`<div class="rl${r[0]==='ALL'?' all':''}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}<p class="small">Scripture: Luke 2:1–19, Matthew 24:27 and Revelation 19:12–16 (NLT); John 1:1–14 (NRSV)</p></div>`;
   const pt=d.poem&&poems[d.n];
   let h=d.pt?`<p style="font:700 21px 'EB Garamond',serif;margin:0 0 2px;color:#2a2320">${esc(d.pt.t)}</p><p style="font-style:italic;color:#6b6157;margin:0 0 16px">by ${esc(d.pt.by)}</p>`:'';
   h+=pt?`<p class="q verse"></p>`:`<p class="q${d.poem?' desc':''}${d.lines.length>1?' verse':''}">${esc(d.lines.join('\n'))}</p>`;
