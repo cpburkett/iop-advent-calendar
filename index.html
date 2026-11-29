@@ -244,7 +244,7 @@ const cfg=n=>{const c=cfg0(n);if(c.dbl&&(c.win==='rose'||c.win==='grille'))c.win
 const P={round:'M0,100 L0,30 A30,30 0 0 1 60,30 L60,100 Z',gothic:'M0,100 L0,40 Q0,10 30,0 Q60,10 60,40 L60,100 Z',flat:'M0,100 L0,6 L60,6 L60,100 Z',tudor:'M0,100 L0,22 Q4,11 30,9 Q56,11 60,22 L60,100 Z'};
 const light=c=>{const v=parseInt(c.slice(1),16);return((v>>16)*.3+((v>>8)&255)*.59+(v&255)*.11)>150};
 function leafSVG(c,n){
-  const dark=light(c.color)?'#3a3530':'#1b1410', top={round:0,gothic:0,flat:6,tudor:9}[c.shape], wy={round:30,gothic:33,flat:24,tudor:28}[c.shape];
+  const dark=light(c.color)?'#3a3530':'#1b1410', top={round:0,gothic:0,flat:6,tudor:9}[c.shape], wy={round:30,gothic:33,flat:24,tudor:28}[c.shape]+(n===19?12:0);
   let s=`<defs><linearGradient id="g${n}" x1="0" x2="1"><stop offset="0" stop-color="${c.color}"/><stop offset=".5" stop-color="${c.color}" stop-opacity=".88"/><stop offset="1" stop-color="${c.color}"/></linearGradient><clipPath id="c${n}"><path d="${P[c.shape]}"/></clipPath></defs><g clip-path="url(#c${n})"><path d="${P[c.shape]}" fill="url(#g${n})"/>`;
   for(let x=7.5;x<60;x+=7.5)s+=`<line x1="${x}" y1="0" x2="${x}" y2="100" stroke="${dark}" stroke-opacity=".22" stroke-width=".6"/>`;
   if(c.panels){const pt=(c.win!=='none'&&c.win!=='transom'&&!c.wreath)?wy+10:top+30,w=c.dbl?22:44,xs=c.dbl?[4,34]:[8];for(const x0 of xs){s+=`<rect x="${x0}" y="${pt}" width="${w}" height="${62-pt}" rx="1.5" fill="none" stroke="${dark}" stroke-opacity=".45" stroke-width="1"/><rect x="${x0}" y="64" width="${w}" height="28" rx="1.5" fill="none" stroke="${dark}" stroke-opacity=".45" stroke-width="1"/>`}}
