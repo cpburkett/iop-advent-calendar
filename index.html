@@ -240,7 +240,7 @@ const SUNDAY=[6,13,20,24,25];
 // a little different every time: shape, colour, single or double, window, hardware
 const cfg0=n=>({shape:['round','flat','gothic','tudor','round','flat','gothic','round','tudor','flat','gothic','round','round','tudor','flat','gothic','round','tudor','flat','gothic','round','tudor','gothic','flat','gothic'][n-1],color:COLORS[(n*7)%10],dbl:!SUNDAY.includes(n)&&[2,4,7,9,11,15,17,19,22].includes(n),
   win:({3:'rose',7:'grille',19:'twin'})[n]||['none','rose','grille','transom'][(n*5)%4],hinge:n%3!==1,studs:n%4===2,knock:n%3!==0,panels:n%2===0,wreath:SUNDAY.includes(n)||[5,8,12,16,21].includes(n),swag:[2,4,7,10,15,18,19,23,1].includes(n),lantern:[3,9,11,14,17,22,25,6].includes(n)});
-const cfg=n=>{const c=cfg0(n);if(c.dbl&&(c.win==='rose'||c.win==='grille'))c.win='twin';if([9,22].includes(n))c.win='none';if(n===17)c.win='halfarch';if(n===23)c.win='lancet';if(n===11)c.win='gothicpair';return c};
+const cfg=n=>{const c=cfg0(n);if(c.dbl&&(c.win==='rose'||c.win==='grille'))c.win='twin';if([9,10,22].includes(n))c.win='none';if(n===17)c.win='halfarch';if(n===23)c.win='lancet';if(n===11)c.win='gothicpair';return c};
 const P={round:'M0,100 L0,30 A30,30 0 0 1 60,30 L60,100 Z',gothic:'M0,100 L0,40 Q0,10 30,0 Q60,10 60,40 L60,100 Z',flat:'M0,100 L0,6 L60,6 L60,100 Z',tudor:'M0,100 L0,22 Q4,11 30,9 Q56,11 60,22 L60,100 Z'};
 const light=c=>{const v=parseInt(c.slice(1),16);return((v>>16)*.3+((v>>8)&255)*.59+(v&255)*.11)>150};
 function leafSVG(c,n){
