@@ -303,12 +303,12 @@ grid.innerHTML=DOORS.map(d=>{const c=cfg(d.n),inner=leafSVG(c,d.n);
   return `<button class="door locked" data-n="${d.n}" aria-label="Door ${d.n}, ${esc(d.day)}">${wallSVG(c,d.n)}<div class="leaf" style="clip-path:url(#cp-${c.shape})">${halves}</div>${frameSVG(c,d.n)}</button>`}).join('');
 
 const today=new Date(), opensOn=n=>new Date(2026,11,n);
-let preview=false;
+let preview=false;const pseen=new Set();
 const isOpen=n=>preview||today>=opensOn(n);
 let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('advent-iop-seen')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('advent-iop-seen',JSON.stringify([...seen]))}catch(e){}};
 function paint(){
-  for(const b of grid.children){const n=+b.dataset.n;b.classList.toggle('locked',!isOpen(n));b.classList.toggle('open',isOpen(n)&&seen.has(n))}
+  for(const b of grid.children){const n=+b.dataset.n;b.classList.toggle('locked',!isOpen(n));b.classList.toggle('open',isOpen(n)&&(preview?pseen:seen).has(n))}
   const st=document.getElementById('status');
   if(preview)st.textContent='Preview: every door is unlocked for you. Others see them open day by day.';
   else if(today<opensOn(1))st.textContent='The first door opens on Tuesday, December 1.';
@@ -344,14 +344,14 @@ function open(n){
   const b=grid.children[n-1];
   if(!isOpen(n)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');document.getElementById('status').textContent=`Door ${n} opens on ${DOORS[n-1].day.split(' · ')[0]}.`;return}
   lastFocus=lastFocus||b;
-  if(!b.classList.contains('open')){seen.add(n);save();b.classList.add('open');setTimeout(()=>show(n),matchMedia('(prefers-reduced-motion: reduce)').matches?0:650)}else show(n);
+  if(!b.classList.contains('open')){if(preview)pseen.add(n);else{seen.add(n);save()}b.classList.add('open');setTimeout(()=>show(n),matchMedia('(prefers-reduced-motion: reduce)').matches?0:650)}else show(n);
 }
 function close(){veil.classList.remove('on');(lastFocus||grid.children[cur-1]).focus();lastFocus=null}
 grid.addEventListener('click',e=>{const b=e.target.closest('.door');if(b){lastFocus=b;open(+b.dataset.n)}});
 veil.addEventListener('click',e=>{if(e.target===veil)close()});
 document.addEventListener('keydown',e=>{if(!veil.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur<25&&isOpen(cur+1)&&e.target.tagName!=='TEXTAREA')open(cur+1);if(e.key==='ArrowLeft'&&cur>1&&isOpen(cur-1)&&e.target.tagName!=='TEXTAREA')open(cur-1)});
 const pbtn=document.getElementById('preview');
-pbtn.onclick=()=>{preview=!preview;pbtn.textContent=preview?'Back to the daily view':'Preview all doors';paint()};
+pbtn.onclick=()=>{preview=!preview;pseen.clear();pbtn.textContent=preview?'Back to the daily view':'Preview all doors';paint()};
 if(location.hash==='#preview'){pbtn.hidden=false}
 paint();
 (async()=>{
