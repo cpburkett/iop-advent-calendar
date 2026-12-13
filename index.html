@@ -323,9 +323,9 @@ function body(d){
   const pt=d.poem&&poems[d.n];
   let h=d.pt?`<p style="font:700 21px 'EB Garamond',serif;margin:0 0 2px;color:#2a2320">${esc(d.pt.t)}</p><p style="font-style:italic;color:#6b6157;margin:0 0 16px">by ${esc(d.pt.by)}</p>`:'';
   h+=pt?`<p class="q verse"></p>`:`<p class="q${d.poem?' desc':''}${d.lines.length>1?' verse':''}">${esc(d.lines.join('\n'))}</p>`;
+  h+=`<p class="attr">— ${esc(d.attr)}</p>`;
   if(d.link)h+=`<a class="link" href="${esc(d.link.u)}" target="_blank" rel="noopener">${esc(d.link.t)} →</a>`;
   if(d.links)h+=d.links.map(l=>`<a class="link" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} →</a>`).join('<br>');
-  h+=`<p class="attr">— ${esc(d.attr)}</p>`;
   if(d.poem&&owner)h+=`<div class="edit"><p>Only you see this box. Paste the full poem here and it will appear on this door for everyone.</p><textarea id="pe" aria-label="Poem text"></textarea><div class="row"><button id="ps">Save poem</button><span class="msg" id="pm"></span></div></div>`;
   return h;
 }
